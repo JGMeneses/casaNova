@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle de Compras Parceladas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Controle de Compras Parceladas</h1>
+    <p class="subtitle">Cadastre itens, anexe comprovantes e acompanhe as parcelas.</p>
+  </header>
+
+  <main class="container">
+    <!-- Formulário -->
+    <section class="card">
+      <h2>Nova compra</h2>
+      <form id="purchaseForm" autocomplete="off">
+        <div class="grid">
+          <label class="field">
+            <span>Item*</span>
+            <input id="itemName" type="text" placeholder="Ex.: TV 55" required />
+          </label>
+
+          <label class="field">
+            <span>Preço (R$)*</span>
+            <input id="price" type="number" step="0.01" min="0" placeholder="Ex.: 3499.90" required />
+          </label>
+
+          <label class="field">
+            <span>Parcelas totais*</span>
+            <input id="totalInstallments" type="number" min="1" step="1" placeholder="Ex.: 10" required />
+          </label>
+
+          <label class="field">
+            <span>Parcelas pagas</span>
+            <input id="paidInstallments" type="number" min="0" step="1" value="0" />
+          </label>
+
+          <label class="field">
+            <span>Comprovante (arquivo imagem/PDF)</span>
+            <input id="receiptFile" type="file" accept="image/*,.pdf" />
+          </label>
+
+          <label class="field">
+            <span>Ou URL do comprovante</span>
+            <input id="receiptUrl" type="url" placeholder="https://..." />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Adicionar</button>
+          <button type="reset" class="btn">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="toolbar card">
+      <div class="toolbar-left">
+        <input id="searchInput" type="search" placeholder="Buscar por item..." />
+        <select id="statusFilter" aria-label="Filtrar por status">
+          <option value="all">Todos</option>
+          <option value="open">Em aberto</option>
+          <option value="paid">Quitado</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <button id="exportBtn" class="btn">Exportar JSON</button>
+        <label for="importInput" class="btn">Importar JSON</label>
+        <input id="importInput" type="file" accept="application/json" hidden />
+        <button id="clearAllBtn" class="btn danger-outline">Apagar tudo</button>
+      </div>
+    </section>
+
+    <!-- Tabela -->
+    <section class="card">
+      <div class="table-wrap">
+        <table id="itemsTable">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Preço</th>
+              <th>Parcela</th>
+              <th>Pagas</th>
+              <th>Restantes</th>
+              <th>Total pago</th>
+              <th>Saldo</th>
+              <th>Comprovante</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- linhas geradas via JS -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2"><strong>Totais</strong></td>
+              <td id="totalMonthly">—</td>
+              <td id="totalPaidCount">—</td>
+              <td id="totalRemainingCount">—</td>
+              <td id="grandPaid">—</td>
+              <td id="grandBalance">—</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">Nenhum item cadastrado ainda.</p>
+    </section>
+  </main>
+
+  <!-- Modal simples para visualizar imagem do comprovante -->
+  <dialog id="previewDialog">
+    <img id="previewImage" alt="Prévia do comprovante" />
+    <div class="dialog-actions">
+      <button id="closePreview" class="btn">Fechar</button>
+      <a id="openInNewTab" class="btn primary" href="#" target="_blank" rel="noreferrer">Abrir em nova aba</a>
+    </div>
+  </dialog>
+
+  <footer class="app-footer">
+    <small>Dados salvos localmente no seu navegador.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
